@@ -22,16 +22,25 @@
   .app{max-width:440px;margin:0 auto;min-height:100vh;background:var(--bg);position:relative;padding-bottom:30px;overflow-x:hidden}
 
   /* topbar */
-  .topbar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(18px);border-bottom:1px solid var(--line);padding:12px 16px 0}
-  .brand{display:flex;align-items:flex-end;gap:8px}
+  .topbar{position:sticky;top:0;z-index:90;background:rgba(255,255,255,.94);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid var(--line);padding:12px 16px 0;box-shadow:0 2px 12px rgba(0,0,0,.04)}
+  .brand{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .brand-left{display:flex;align-items:flex-end;gap:8px}
   .brand .word{font-size:23px;font-weight:700;line-height:1;color:var(--accent)}
   .brand .logo{width:24px;height:24px;border-radius:7px;background:var(--brand-grad);display:flex;align-items:center;justify-content:center}
   .brand .logo svg{width:15px;height:15px;stroke:#fff;fill:none;stroke-width:2.4}
+  .ig-link{display:inline-flex;align-items:center;gap:5px;text-decoration:none;font-size:11.5px;font-weight:700;color:var(--txt-2);background:var(--surface-2);border:1px solid var(--line);border-radius:99px;padding:5px 10px 5px 8px;transition:all .15s;white-space:nowrap}
+  .ig-link:hover{color:var(--accent);border-color:rgba(255,90,45,.4);background:var(--accent-soft)}
+  .ig-link svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;flex:none}
   .brand-sub{font-size:11px;color:var(--txt-3);letter-spacing:.3px;margin:2px 0 0 1px}
-  .tabs{display:flex;gap:4px;margin-top:14px}
-  .tab{flex:1;text-align:center;padding:10px 0 9px;font-size:13px;font-weight:700;color:var(--txt-3);cursor:pointer;position:relative;letter-spacing:.2px;transition:color .2s}
+  .tabs{display:flex;gap:4px;margin-top:13px}
+  .tab{flex:1;text-align:center;padding:10px 0 9px;font-size:12.5px;font-weight:700;color:var(--txt-3);cursor:pointer;position:relative;letter-spacing:-.2px;transition:color .2s}
   .tab.active{color:var(--txt)}
-  .tab.active::after{content:"";position:absolute;left:50%;bottom:-1px;transform:translateX(-50%);width:42px;height:3px;border-radius:3px;background:var(--accent)}
+  .tab.active::after{content:"";position:absolute;left:50%;bottom:-1px;transform:translateX(-50%);width:38px;height:3px;border-radius:3px;background:var(--accent)}
+  /* 사용법 탭만 강조 */
+  .tab.accent{color:var(--accent)}
+  .tab.accent::before{content:"";position:absolute;left:7px;right:7px;top:3px;bottom:5px;background:var(--accent-soft);border:1px solid rgba(255,90,45,.28);border-radius:99px;z-index:-1}
+  .tab.accent.active{color:var(--accent)}
+  .tab.accent.active::after{background:var(--accent)}
   .tab .tcnt{font-family:'Bebas Neue',sans-serif;font-size:13px;color:var(--accent);margin-left:4px;letter-spacing:.5px}
 
   /* search */
@@ -46,6 +55,8 @@
   .filter-bar::-webkit-scrollbar{display:none}
   .fchip{flex:none;display:inline-flex;align-items:center;gap:5px;font-size:11.5px;padding:6px 12px;border-radius:99px;border:1px solid var(--line-2);color:var(--txt-2);background:transparent;cursor:pointer;font-weight:500;white-space:nowrap;transition:all .15s}
   .fchip.on{background:var(--accent-soft);border-color:rgba(255,90,45,.45);color:var(--accent);font-weight:700}
+  .fchip .dir{font-family:'Bebas Neue',sans-serif;font-size:13px;line-height:1}
+  .fchip .dir:empty{display:none}
 
   /* views */
   .view{display:none}
@@ -74,6 +85,7 @@
   .acc-card:hover{border-color:rgba(255,90,45,.4);background:var(--accent-soft)}
   .acc-meta{min-width:0;flex:1}
   .acc-name{font-size:13.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .acc-date{flex:none;font-family:'Bebas Neue',sans-serif;font-size:14px;letter-spacing:.6px;color:var(--txt-3)}
   .acc-go{flex:none;width:26px;height:26px;border-radius:50%;background:var(--surface-2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--accent)}
   .acc-go svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.4}
 
@@ -117,6 +129,14 @@
   .priv svg{width:13px;height:13px;stroke:var(--ok);fill:none;stroke-width:2}
 
   /* howto page */
+  .pc-banner{display:flex;align-items:center;gap:12px;margin:16px 18px 0;padding:14px 16px;border-radius:14px;background:var(--brand-grad);color:#fff;box-shadow:0 6px 18px rgba(255,90,45,.28)}
+  .pc-banner .pb-ic{width:36px;height:36px;border-radius:10px;flex:none;background:rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center}
+  .pc-banner .pb-ic svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:2}
+  .pc-banner .pb-txt{min-width:0}
+  .pc-banner .pb-t{display:block;font-size:14.5px;font-weight:700;line-height:1.35}
+  .pc-banner .pb-s{display:block;font-size:11.5px;opacity:.95;margin-top:3px;line-height:1.45}
+  /* green safe variant */
+  .pc-banner.safe{background:linear-gradient(135deg,#27b765,#1e8c45);box-shadow:0 6px 18px rgba(30,140,69,.28)}
   .howto-wrap{padding:20px 18px 14px}
   .howto-hero{text-align:center;margin-bottom:18px}
   .howto-hero .hh-ic{width:56px;height:56px;border-radius:16px;background:var(--brand-grad);display:flex;align-items:center;justify-content:center;margin:0 auto 12px;box-shadow:0 8px 22px rgba(255,90,45,.3)}
@@ -130,7 +150,11 @@
   .step .sds{font-size:12px;color:var(--txt-2);margin-top:4px;line-height:1.7}
   .step .path{display:inline-block;margin-top:6px;font-size:11px;color:var(--accent);background:var(--accent-soft);border-radius:7px;padding:4px 9px;line-height:1.5;word-break:break-all}
   .step .path b{color:var(--accent)}
-  .step .tap{display:inline-flex;align-items:center;gap:6px;margin-top:8px;background:var(--accent);color:#fff;font-size:11.5px;font-weight:700;border-radius:8px;padding:6px 11px;line-height:1}
+  .step .tap{display:inline-flex;align-items:center;gap:6px;margin-top:8px;background:var(--accent);color:#fff;font-size:11.5px;font-weight:700;border-radius:8px;padding:6px 11px;line-height:1;cursor:pointer;border:none;font-family:'Noto Sans KR';transition:transform .12s,filter .15s}
+  .step .tap:hover{filter:brightness(1.05)}
+  .step .tap:active{transform:scale(.96)}
+  .step .guidemark{display:inline-flex;align-items:center;gap:6px;margin-top:8px;background:var(--surface-2);color:var(--txt-2);font-size:11.5px;font-weight:600;border-radius:8px;padding:6px 11px;line-height:1;border:1px solid var(--line)}
+  .step .guidemark svg{width:12px;height:12px;stroke:var(--txt-3);fill:none;stroke-width:2.4}
   .step .tap svg{width:12px;height:12px;stroke:#fff;fill:none;stroke-width:2.6}
   .step .opt{margin-top:8px;display:flex;flex-direction:column;gap:5px}
   .step .opt .o{display:flex;align-items:center;gap:8px;font-size:11.5px;border:1px solid var(--line);border-radius:9px;padding:7px 10px;background:#fff}
@@ -184,18 +208,29 @@
   <!-- topbar -->
   <div class="topbar">
     <div class="brand">
-      <span class="logo"><svg viewBox="0 0 24 24"><path d="M16 3.5H8A4.5 4.5 0 0 0 3.5 8v8A4.5 4.5 0 0 0 8 20.5h8a4.5 4.5 0 0 0 4.5-4.5V8A4.5 4.5 0 0 0 16 3.5Z"/><circle cx="12" cy="12" r="3.6"/><circle cx="17" cy="7" r="1"/></svg></span>
-      <span class="word">언팔체크</span>
+      <div class="brand-left">
+        <span class="logo"><svg viewBox="0 0 24 24"><path d="M16 3.5H8A4.5 4.5 0 0 0 3.5 8v8A4.5 4.5 0 0 0 8 20.5h8a4.5 4.5 0 0 0 4.5-4.5V8A4.5 4.5 0 0 0 16 3.5Z"/><circle cx="12" cy="12" r="3.6"/><circle cx="17" cy="7" r="1"/></svg></span>
+        <span class="word">언팔체크</span>
+      </div>
+      <a class="ig-link" href="https://www.instagram.com/mood_dining" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>@mood_dining
+      </a>
     </div>
     <div class="brand-sub">맞팔 안 하는 인스타 계정 찾기</div>
     <div class="tabs" id="mainTabs">
       <div class="tab active" data-page="check" onclick="switchPage('check')">언팔 체크</div>
       <div class="tab" data-page="howto" onclick="switchPage('howto')">파일 받는법</div>
+      <div class="tab accent" data-page="howuse" onclick="switchPage('howuse')">사용법</div>
     </div>
   </div>
 
   <!-- ===== PAGE: 언팔 체크 ===== -->
   <div class="page active" id="page-check">
+
+    <div class="pc-banner safe">
+      <span class="pb-ic"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="M9 12l2 2 4-4"/></svg></span>
+      <span class="pb-txt"><span class="pb-t">보안 걱정 없이 이용하세요</span><span class="pb-s">파일과 정보를 저장하지 않아 안전해요</span></span>
+    </div>
 
     <!-- UPLOAD SECTION -->
     <div id="uploadSection">
@@ -234,22 +269,77 @@
         <button class="search-clear" id="searchClear" onclick="clearSearch()">✕</button>
       </div>
       <div class="filter-bar">
-        <button class="fchip on" data-sort="abc" onclick="setSort('abc')">가나다순</button>
-        <button class="fchip" data-sort="len" onclick="setSort('len')">아이디 길이순</button>
+        <button class="fchip on" data-sort="abc" onclick="setSort('abc')">가나다순 <span class="dir">↑</span></button>
+        <button class="fchip" data-sort="date" onclick="setSort('date')">날짜순 <span class="dir"></span></button>
       </div>
 
       <div class="seg">
         <button class="seg-btn on" data-sub="notback" onclick="switchSub('notback')">나만 팔로우 <em id="tc-notback">0</em></button>
-        <button class="seg-btn" data-sub="fans" onclick="switchSub('fans')">나만 팔로워 <em id="tc-fans">0</em></button>
+        <button class="seg-btn" data-sub="fans" onclick="switchSub('fans')">내가 언팔로우 <em id="tc-fans">0</em></button>
       </div>
 
       <div class="subview active" id="sub-notback">
-        <div class="list-head"><span class="result-count">내가 팔로우하지만 안 맞팔 <b id="cnt-notback">0</b></span></div>
+        <div class="list-head"><span class="result-count">내가 팔로우하지만 맞팔하지 않음</span></div>
         <div class="list" id="listNotback"></div>
       </div>
       <div class="subview" id="sub-fans">
-        <div class="list-head"><span class="result-count">나를 팔로우하지만 내가 안 함 <b id="cnt-fans">0</b></span></div>
+        <div class="list-head"><span class="result-count">나를 팔로우하지만 내가 맞팔 안 함</span></div>
         <div class="list" id="listFans"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== PAGE: 사용법 ===== -->
+  <div class="page" id="page-howuse">
+    <div class="pc-banner">
+      <span class="pb-ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span>
+      <span class="pb-txt"><span class="pb-t">편의를 위해 PC에서 해 주세요</span><span class="pb-s">파일 업로드와 새 탭 열기가 PC에서 훨씬 편해요</span></span>
+    </div>
+    <div class="howto-wrap">
+      <div class="howto-hero">
+        <div class="hh-ic"><svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M21 12v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h11"/></svg></div>
+        <h2>언팔체크 사용법</h2>
+        <p>이것보다 편한 방법은 계정 정지 위험이 커요!<br>안전한 방법으로 관리하세요.</p>
+      </div>
+
+      <div class="step">
+        <span class="snum">1</span>
+        <div class="sbody">
+          <div class="stt">팔로워·팔로잉 파일 받기</div>
+          <div class="sds">상단 <b>‘파일 받는법’</b> 탭을 참고해서 인스타그램에서 <b>followers</b>·<b>following</b> 파일(HTML)을 받아두세요.</div>
+          <button class="tap" onclick="switchPage('howto')"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>파일 받는법 탭 보기</button>
+        </div>
+      </div>
+
+      <div class="step">
+        <span class="snum">2</span>
+        <div class="sbody">
+          <div class="stt">‘언팔 체크’에 파일 올리기</div>
+          <div class="sds"><b>‘언팔 체크’</b> 탭에서 받은 파일 두 개를 올리고 <b>계정 비교하기</b>를 누르면, 내가 팔로우하지만 맞팔하지 않는 계정 목록이 나와요.</div>
+          <button class="tap" onclick="switchPage('check')"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>언팔 체크 탭으로 가기</button>
+        </div>
+      </div>
+
+      <div class="step">
+        <span class="snum">3</span>
+        <div class="sbody">
+          <div class="stt">Ctrl(⌘) 누른 채 계정 클릭 → 새 탭</div>
+          <div class="sds">결과 목록에서 <b>Ctrl 키</b>(맥은 <b>⌘ Command</b>)를 누른 상태로 계정을 클릭하면 <b>새 탭</b>으로 열려요. 여러 개를 한 번에 새 탭으로 열어두고, 탭을 하나씩 넘기며 언팔로우하면 편해요.</div>
+          <span class="path"><b>Ctrl(⌘) + 클릭</b> = 새 탭으로 열기</span>
+        </div>
+      </div>
+
+      <div class="step">
+        <span class="snum">4</span>
+        <div class="sbody">
+          <div class="stt">한 번에 너무 많이 X — 천천히</div>
+          <div class="sds">짧은 시간에 빠르게 언팔로우하면 인스타그램이 <b>언팔로우를 일시적으로 막아요.</b> 한 번에 몰아서 하지 말고, <b>충분한 시간 간격</b>을 두고 나눠서 진행하세요.</div>
+        </div>
+      </div>
+
+      <div class="howtip">
+        <span class="ti">⏱️</span>
+        <span class="tt"><b>안전하게 정리하는 팁</b> · 계정 사이에 간격을 두고, 한 번에 너무 많이 하지 마세요. 제한이 걸린 것 같으면 <b>몇 시간~하루 정도 쉬었다가</b> 다시 이어서 하면 됩니다.</span>
       </div>
     </div>
   </div>
@@ -268,7 +358,7 @@
         <div class="sbody">
           <div class="stt">메뉴에서 ‘설정’ 열기</div>
           <div class="sds">왼쪽(모바일은 프로필) 메뉴 맨 아래 <b>더 보기</b>를 누르면 나오는 목록에서 설정으로 들어가요.</div>
-          <span class="tap"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>더 보기 → 설정</span>
+          <span class="guidemark"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>더 보기 → 설정</span>
         </div>
       </div>
 
@@ -277,7 +367,7 @@
         <div class="sbody">
           <div class="stt">‘계정 센터’ 로 이동</div>
           <div class="sds">설정 화면 위쪽의 <b>Meta 계정 센터</b> 카드에서 ‘계정 센터에서 더 보기’를 눌러요.</div>
-          <span class="tap"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>계정 센터에서 더 보기</span>
+          <span class="guidemark"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>계정 센터에서 더 보기</span>
         </div>
       </div>
 
@@ -286,7 +376,7 @@
         <div class="sbody">
           <div class="stt">‘내 정보 및 권한’ → 내 정보 내보내기</div>
           <div class="sds">왼쪽 메뉴 <b>내 정보 및 권한</b>을 누른 뒤, 오른쪽에서 <b>내 정보 내보내기</b>를 선택해요.</div>
-          <span class="tap"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>내 정보 및 권한 → 내 정보 내보내기</span>
+          <span class="guidemark"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>내 정보 및 권한 → 내 정보 내보내기</span>
         </div>
       </div>
 
@@ -316,7 +406,7 @@
         <div class="sbody">
           <div class="stt">내보낼 위치 → ‘기기로 내보내기’</div>
           <div class="sds">‘기기로 내보내기’와 ‘외부 서비스로 내보내기’ 중 <b>기기로 내보내기</b>를 선택해요.</div>
-          <span class="tap"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>기기로 내보내기</span>
+          <span class="guidemark"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>기기로 내보내기</span>
         </div>
       </div>
 
@@ -379,14 +469,40 @@
 <script>
   const state = { followers:null, following:null };
   let data = { notback:[], fans:[] };
-  let sortMode = 'abc';
+  let sortField = 'abc';   // 'abc' | 'date'
+  let sortDir = 'asc';     // 'asc' | 'desc'
   let currentSub = 'notback';
 
-  function extractUsernames(html){
-    const re = /instagram\.com\/(?:_u\/)?([A-Za-z0-9._]+)/g;
-    const set = new Set(); let m;
-    while((m = re.exec(html)) !== null) set.add(m[1]);
-    return set;
+  // "6월 01, 2026 12:51 오전" -> {ts, label}
+  function parseKDate(s){
+    s = (s||'').trim();
+    const m = s.match(/(\d{1,2})월\s*(\d{1,2}),\s*(\d{4})\s*(\d{1,2}):(\d{2})\s*(오전|오후)/);
+    if(m){
+      let mo=+m[1], d=+m[2], y=+m[3], h=+m[4], mi=+m[5];
+      if(m[6]==='오전'){ if(h===12) h=0; } else { if(h!==12) h+=12; }
+      const ts = new Date(y, mo-1, d, h, mi).getTime();
+      const label = y + '.' + String(mo).padStart(2,'0') + '.' + String(d).padStart(2,'0');
+      return { ts, label };
+    }
+    const t = Date.parse(s);
+    if(!isNaN(t)){ const dd=new Date(t); return { ts:t, label: dd.getFullYear()+'.'+String(dd.getMonth()+1).padStart(2,'0')+'.'+String(dd.getDate()).padStart(2,'0') }; }
+    return { ts:0, label:'—' };
+  }
+
+  // returns Map(username -> {ts,label})
+  function parseEntries(html){
+    const map = new Map();
+    const re = /instagram\.com\/(?:_u\/)?([A-Za-z0-9._]+)"[^>]*>[^<]*<\/a><\/div><div>([^<]+)<\/div>/g;
+    let m;
+    while((m = re.exec(html)) !== null){
+      if(!map.has(m[1])) map.set(m[1], parseKDate(m[2]));
+    }
+    // fallback: capture any usernames that lacked the date structure
+    const re2 = /instagram\.com\/(?:_u\/)?([A-Za-z0-9._]+)/g;
+    while((m = re2.exec(html)) !== null){
+      if(!map.has(m[1])) map.set(m[1], { ts:0, label:'—' });
+    }
+    return map;
   }
 
   function setupDrop(dropId, inputId, key){
@@ -396,7 +512,7 @@
       if(!file) return;
       const r = new FileReader();
       r.onload = e => {
-        state[key] = extractUsernames(e.target.result);
+        state[key] = parseEntries(e.target.result);
         drop.classList.add('loaded');
         drop.querySelector('.ds').textContent = file.name + ' · ' + state[key].size.toLocaleString() + '개 인식';
         document.getElementById('runBtn').disabled = !(state.followers && state.following);
@@ -411,12 +527,16 @@
   setupDrop('dropFollowers','inFollowers','followers');
   setupDrop('dropFollowing','inFollowing','following');
 
-  function clean(arr){ return arr.filter(u=>!u.startsWith('__deleted__')); }
-
   function runCompare(){
-    const f = state.followers, g = state.following;
-    data.notback = clean([...g].filter(u=>!f.has(u)));
-    data.fans    = clean([...f].filter(u=>!g.has(u)));
+    const f = state.followers, g = state.following; // Maps
+    // notback: I follow them, they don't follow me  → date I followed them (following file)
+    data.notback = [...g.keys()]
+      .filter(u => !f.has(u) && !u.startsWith('__deleted__'))
+      .map(u => Object.assign({ u }, g.get(u)));
+    // fans: they follow me, I don't follow back  → date they followed me (followers file)
+    data.fans = [...f.keys()]
+      .filter(u => !g.has(u) && !u.startsWith('__deleted__'))
+      .map(u => Object.assign({ u }, f.get(u)));
 
     document.getElementById('uploadSection').style.display = 'none';
     document.getElementById('resultSection').style.display = 'block';
@@ -431,25 +551,35 @@
 
   function sortList(list){
     const a = [...list];
-    if(sortMode==='abc') a.sort((x,y)=>x.toLowerCase().localeCompare(y.toLowerCase()));
-    else a.sort((x,y)=> x.length - y.length || x.localeCompare(y));
+    if(sortField === 'abc'){
+      a.sort((x,y)=> x.u.toLowerCase().localeCompare(y.u.toLowerCase()));
+    } else {
+      // unknown dates (ts 0) always pushed to the bottom
+      a.sort((x,y)=>{
+        if(!x.ts && !y.ts) return x.u.localeCompare(y.u);
+        if(!x.ts) return 1;
+        if(!y.ts) return -1;
+        return x.ts - y.ts;
+      });
+    }
+    if(sortDir === 'desc') a.reverse();
     return a;
   }
 
-  function card(u){
-    return '<a class="acc-card" href="https://www.instagram.com/'+u+'" target="_blank" rel="noopener">'
-      + '<span class="acc-meta"><span class="acc-name">@'+u+'</span></span>'
+  function card(item){
+    return '<a class="acc-card" href="https://www.instagram.com/'+item.u+'" target="_blank" rel="noopener">'
+      + '<span class="acc-meta"><span class="acc-name">@'+item.u+'</span></span>'
+      + '<span class="acc-date">'+(item.label||'—')+'</span>'
       + '<span class="acc-go"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H9M17 7v8"/></svg></span>'
       + '</a>';
   }
 
   function render(){
     const q = (document.getElementById('searchInput').value||'').trim().toLowerCase();
-    [['notback','listNotback','cnt-notback'],['fans','listFans','cnt-fans']].forEach(([key,listId,cntId])=>{
+    [['notback','listNotback'],['fans','listFans']].forEach(([key,listId])=>{
       let list = sortList(data[key]);
-      if(q) list = list.filter(u=>u.toLowerCase().includes(q));
+      if(q) list = list.filter(item=>item.u.toLowerCase().includes(q));
       const el = document.getElementById(listId);
-      document.getElementById(cntId).textContent = list.length;
       if(list.length===0){
         el.innerHTML = '<div class="empty"><div class="em-ic">'+(q?'🔍':'🎉')+'</div>'
           + '<div class="em-t">'+(q?'검색 결과가 없어요':'해당하는 계정이 없어요')+'</div>'
@@ -477,10 +607,24 @@
     document.getElementById('sub-'+sub).classList.add('active');
   }
 
-  function setSort(mode){
-    sortMode = mode;
-    document.querySelectorAll('.fchip').forEach(c=>c.classList.toggle('on', c.dataset.sort===mode));
+  /* sort chips: tap to choose field, tap again to toggle asc/desc */
+  function setSort(field){
+    if(field === sortField){
+      sortDir = (sortDir === 'asc') ? 'desc' : 'asc';
+    } else {
+      sortField = field;
+      sortDir = (field === 'abc') ? 'asc' : 'desc'; // 날짜순 기본: 최신순
+    }
+    updateChips();
     render();
+  }
+  function updateChips(){
+    document.querySelectorAll('.fchip').forEach(c=>{
+      const on = c.dataset.sort === sortField;
+      c.classList.toggle('on', on);
+      const dir = c.querySelector('.dir');
+      if(dir) dir.textContent = on ? (sortDir === 'asc' ? '↑' : '↓') : '';
+    });
   }
 
   document.getElementById('searchInput').addEventListener('input', e=>{
