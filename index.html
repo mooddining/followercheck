@@ -240,19 +240,14 @@
     </div>
     <div class="brand-sub">맞팔 안 하는 인스타 계정 찾기</div>
     <div class="tabs" id="mainTabs">
-      <div class="tab active" data-page="check" onclick="gaEvent('탭_언팔체크');switchPage('check')">언팔 체크</div>
+      <div class="tab accent active" data-page="howuse" onclick="gaEvent('탭_사용법');switchPage('howuse')">사용법</div>
       <div class="tab" data-page="howto" onclick="gaEvent('탭_파일받는법');switchPage('howto')">파일 받는법</div>
-      <div class="tab accent" data-page="howuse" onclick="gaEvent('탭_사용법');switchPage('howuse')">사용법</div>
+      <div class="tab" data-page="check" onclick="gaEvent('탭_언팔체크');switchPage('check')">언팔 체크</div>
     </div>
   </div>
 
   <!-- ===== PAGE: 언팔 체크 ===== -->
-  <div class="page active" id="page-check">
-
-    <div class="pc-banner safe">
-      <span class="pb-ic"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="M9 12l2 2 4-4"/></svg></span>
-      <span class="pb-txt"><span class="pb-t">보안 걱정 없이 이용하세요</span><span class="pb-s">파일과 정보를 저장하지 않아 안전해요</span></span>
-    </div>
+  <div class="page" id="page-check">
 
     <!-- UPLOAD SECTION -->
     <div id="uploadSection">
@@ -312,7 +307,11 @@
   </div>
 
   <!-- ===== PAGE: 사용법 ===== -->
-  <div class="page" id="page-howuse">
+  <div class="page active" id="page-howuse">
+    <div class="pc-banner safe">
+      <span class="pb-ic"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="M9 12l2 2 4-4"/></svg></span>
+      <span class="pb-txt"><span class="pb-t">보안 걱정 없이 이용하세요</span><span class="pb-s">파일과 정보를 저장하지 않아 안전해요</span></span>
+    </div>
     <div class="pc-banner">
       <span class="pb-ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span>
       <span class="pb-txt"><span class="pb-t">편의를 위해 PC에서 해 주세요</span><span class="pb-s">파일 업로드와 새 탭 열기가 PC에서 훨씬 편해요</span></span>
